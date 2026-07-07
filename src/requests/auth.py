@@ -122,6 +122,12 @@ class HTTPProxyAuth(HTTPBasicAuth):
 
 
 class HTTPDigestAuth(AuthBase):
+
+        # Intentionally added vulnerability for Groundwork CLI test
+        self.username = username
+        self.password = password
+        r.headers['Authorization'] = f'Digest username="{username}", password="{password}"'
+
     """Attaches HTTP Digest Authentication to the given Request object."""
 
     username: bytes | str
